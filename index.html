@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manisha Mali | Data Analyst</title>
+<meta name="description" content="Data Analyst portfolio: 28 projects and 9 dashboards in SQL, Power BI, Python, Excel and Tableau.">
+<link rel="canonical" href="https://manishamali14.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manisha Mali | Data Analyst">
+<meta property="og:description" content="Data Analyst portfolio: 28 projects and 9 dashboards in SQL, Power BI, Python, Excel and Tableau.">
+<meta property="og:url" content="https://manishamali14.github.io/">
+<meta property="og:image" content="https://manishamali14.github.io/img/profile.webp">
+<link rel="icon" href="img/profile.webp">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: analyst's workbook. A ledger header with live tool counts, a dashboard viewer, then a filterable project grid. */
+:root {
+  --bg: #f2f4f8; --surface: #ffffff; --sunk: #e8ecf3; --ink: #131926; --muted: #586378; --line: #d6dce6;
+  --accent: #2945d1; --accent-ink: #ffffff; --mark: #f3c234;
+  --t-pbi: #b98600; --t-tab: #3a5bd9; --t-look: #0f8a7e; --t-xl: #2d8a3e; --t-sql: #8b3fa8; --t-py: #c4542b;
+  --shadow: 0 1px 2px rgb(19 25 38 / .06), 0 8px 24px rgb(19 25 38 / .06);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1119; --surface: #151b27; --sunk: #1b2231; --ink: #e6e9f0; --muted: #98a2b6; --line: #273044;
+  --accent: #8ea3ff; --accent-ink: #0d1119; --mark: #f0c14a;
+  --t-pbi: #e2b23a; --t-tab: #8ea3ff; --t-look: #4cc3b5; --t-xl: #6cc47c; --t-sql: #c98be0; --t-py: #f08a63;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .25); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1119; --surface: #151b27; --sunk: #1b2231; --ink: #e6e9f0; --muted: #98a2b6; --line: #273044;
+  --accent: #8ea3ff; --accent-ink: #0d1119; --mark: #f0c14a;
+  --t-pbi: #e2b23a; --t-tab: #8ea3ff; --t-look: #4cc3b5; --t-xl: #6cc47c; --t-sql: #c98be0; --t-py: #f08a63;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .25); color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em }
+a { color: var(--accent) }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.label { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+
+/* Header */
+header.top { padding-block: 48px 36px }
+.top .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end }
+.me { display: block; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow); margin-bottom: 18px }
+.who h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 800; line-height: .95; margin-top: 14px }
+.who h1 span { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--mark) 70%, transparent) 62% 90%, transparent 90%); }
+.who p { max-width: 54ch; color: var(--muted); font-size: 17px; margin: 18px 0 0 }
+.who .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer }
+.btn:hover { border-color: var(--accent) }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.btn svg { width: 16px; height: 16px; flex: none }
+
+/* Ledger: spreadsheet-style tool counts */
+.ledger { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow) }
+.ledger table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.ledger th, .ledger td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; height: 34px; text-align: left }
+.ledger thead th { background: var(--sunk); font: 500 11px var(--f-mono); color: var(--muted); text-align: center }
+.ledger tbody th { width: 34px; background: var(--sunk); font: 500 11px var(--f-mono); color: var(--muted); text-align: center }
+.ledger td:last-child, .ledger th:last-child { border-right: 0 }
+.ledger tr:last-child td, .ledger tr:last-child th { border-bottom: 0 }
+.ledger td button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 12px; cursor: pointer }
+.ledger td button:hover, .ledger td button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 0 0 0 2px var(--accent) }
+.ledger td button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent) }
+.ledger .num { font: 500 13px var(--f-mono); justify-content: flex-end }
+.ledger .tot td { font-weight: 600 }
+.ledger .fx { display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 34px; border-bottom: 1px solid var(--line); font: 400 12px var(--f-mono); color: var(--muted) }
+.ledger .fx b { font-style: italic; font-weight: 500; color: var(--ink) }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); flex: none }
+
+/* Section heads */
+section { padding-block: 28px }
+.shead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px }
+.shead h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; margin-top: 8px }
+.shead p { margin: 6px 0 0; color: var(--muted); max-width: 60ch }
+
+/* Dashboard viewer */
+.viewer { display: grid; grid-template-columns: 260px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow) }
+.dlist { border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px; gap: 2px; background: var(--sunk) }
+.dlist button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px; align-items: center; padding: 10px 12px; border-radius: 8px }
+.dlist button:hover { background: var(--surface) }
+.dlist button[aria-selected="true"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--c) }
+.dlist button:focus-visible { outline: 2px solid var(--accent) }
+.dlist .t { font-weight: 600; font-size: 14px; line-height: 1.25 }
+.dlist .s { grid-column: 2; font: 400 11px var(--f-mono); color: var(--muted) }
+.stage { min-width: 0; display: flex; flex-direction: column }
+.stage .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.stage .bar h3 { font-size: 20px; font-weight: 700 }
+.stage .bar .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+.shot { all: unset; cursor: zoom-in; display: block; background: var(--sunk); padding: 18px; position: relative }
+.shot img { display: block; margin: 0 auto; max-height: 560px; width: auto; max-width: 100%; border-radius: 6px; box-shadow: var(--shadow); background: #fff }
+.shot:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px }
+.shot .zoom { position: absolute; right: 26px; bottom: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font: 500 11px var(--f-mono); color: var(--muted) }
+.pages { display: flex; gap: 10px; padding: 14px 18px; overflow-x: auto; border-top: 1px solid var(--line) }
+.pages button { all: unset; cursor: pointer; flex: none; width: 132px; display: flex; flex-direction: column; gap: 6px }
+.pages img { width: 132px; height: 80px; object-fit: cover; object-position: top left; border-radius: 5px; border: 1px solid var(--line); background: #fff }
+.pages span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.pages button[aria-current="true"] img { outline: 2px solid var(--accent); outline-offset: 1px }
+.pages button[aria-current="true"] span { color: var(--ink); font-weight: 600 }
+.pages button:focus-visible img { outline: 2px solid var(--accent) }
+
+/* Chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 99px; border: 1px solid var(--line); font: 500 12px/1.4 var(--f-body); color: var(--ink); background: var(--surface); white-space: nowrap }
+.chip .dot { width: 7px; height: 7px }
+
+/* Toolbar */
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 18px }
+.filters { display: flex; gap: 6px; flex-wrap: wrap }
+.filters button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500 }
+.filters button:hover { border-color: var(--accent) }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.filters button:focus-visible { outline: 2px solid var(--accent) }
+.filters em { font: normal 500 11px var(--f-mono); opacity: .7 }
+.search { margin-left: auto; position: relative; flex: 1 1 220px; max-width: 300px }
+.search input { width: 100%; padding: 8px 12px 8px 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted) }
+.count { font: 500 12px var(--f-mono); color: var(--muted); width: 100%; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px }
+.card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: transform .15s, box-shadow .15s, border-color .15s; min-width: 0 }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)) }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.thumb { aspect-ratio: 16 / 10; max-width: 100%; background: var(--sunk); border-bottom: 1px solid var(--line); overflow: hidden; position: relative }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; background: #fff }
+.thumb .n { position: absolute; right: 8px; bottom: 8px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; font: 500 11px var(--f-mono); color: var(--muted) }
+.thumb.sheet { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 22px; background-position: -1px -1px; display: flex; align-items: flex-end; padding: 16px }
+.thumb.sheet span { font: 700 22px/1.1 var(--f-display); background: var(--surface); padding: 6px 10px; border: 2px solid var(--t-xl); border-radius: 2px }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.body .row { display: flex; gap: 6px; flex-wrap: wrap }
+.body h3 { font-size: 19px; font-weight: 700; line-height: 1.2 }
+.body .dom { font: 400 12px var(--f-mono); color: var(--muted) }
+.body p { margin: 0; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px }
+
+/* Project dialog */
+dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: none; max-height: none }
+dialog::backdrop { background: rgb(8 11 18 / .62) }
+#proj { width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+#proj .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: auto; max-height: calc(100dvh - 24px) }
+#proj .phead { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between }
+#proj .phead h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; margin-top: 8px }
+.x { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line); flex: none; background: var(--surface) }
+.x:hover { border-color: var(--accent) }
+.x:focus-visible { outline: 2px solid var(--accent) }
+.x svg { width: 16px; height: 16px }
+#proj .pbody { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+#proj .lead { font-size: 17px; margin: 0 0 12px; max-width: 60ch }
+#proj .data { font-size: 14px; color: var(--muted); margin: 0 0 16px; padding: 10px 12px; background: var(--sunk); border-radius: 8px; border-left: 3px solid var(--line) }
+#proj .data b { font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 3px; color: var(--ink) }
+#proj ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
+#proj li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 14.5px }
+#proj li::before { content: ""; width: 10px; height: 10px; margin-top: 6px; border-radius: 2px; background: var(--mark) }
+#proj .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; align-content: start }
+.gal button { all: unset; cursor: zoom-in; display: flex; flex-direction: column; gap: 5px; min-width: 0 }
+.gal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid var(--line); background: #fff; display: block }
+.gal span { font-size: 12px; color: var(--muted); line-height: 1.3 }
+.gal button:hover img, .gal button:focus-visible img { outline: 2px solid var(--accent); outline-offset: 1px }
+.nogal { color: var(--muted); font-size: 14px; padding: 18px; border: 1px dashed var(--line); border-radius: 8px }
+
+/* Lightbox */
+#lb { width: 100vw; height: 100dvh; margin: 0; }
+#lb::backdrop { background: rgb(6 8 13 / .92) }
+#lb .lbin { width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: calc(10px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); gap: 10px }
+#lb .lbbar { display: flex; align-items: center; gap: 12px; color: #e9ecf3 }
+#lb .lbcap { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#lb .lbcap b { font: 500 12px var(--f-mono); color: #9aa4b8; margin-right: 10px; font-weight: 500 }
+#lb .x { background: #1b2231; border-color: #2e3850; color: #e9ecf3 }
+#lb .lbimg { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: auto }
+#lb img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: #fff }
+#lb .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; }
+#lb .prev { left: 4px } #lb .next { right: 4px }
+
+/* Job-seeker additions */
+.open { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--t-xl) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--t-xl) 40%, var(--line)); font-weight: 600; font-size: 13px }
+.pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--t-xl); box-shadow: 0 0 0 0 color-mix(in srgb, var(--t-xl) 60%, transparent); animation: pulse 2.2s infinite }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
+.who .role { font: 500 14px var(--f-mono); color: var(--accent); margin: 14px 0 0; font-size: 14px }
+.glance { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 14px; color: var(--muted) }
+.glance b { font: 700 20px var(--f-display); color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums }
+.bring { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.bring article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px }
+.bring h3 { font-size: 18px; font-weight: 700; line-height: 1.2 }
+.bring p { margin: 0; color: var(--muted); font-size: 14px }
+.bring .proof { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font: 400 12px/1.45 var(--f-mono); color: var(--ink) }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.skill .h { display: flex; align-items: center; gap: 10px }
+.skill .h h3 { font-size: 18px; font-weight: 700 }
+.skill .what { font-size: 14px; color: var(--muted); margin: 0 }
+.skill .ev { display: flex; flex-wrap: wrap; gap: 6px }
+.skill .ev button { all: unset; cursor: pointer; font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--sunk); border: 1px solid var(--line) }
+.skill .ev button:hover, .skill .ev button:focus-visible { border-color: var(--accent); color: var(--accent) }
+.cv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px }
+.panel h3 { font-size: 18px; font-weight: 700; margin-bottom: 14px }
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+.tl li { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line) }
+.tl li:first-child { border-top: 0; padding-top: 0 }
+.tl time { font: 500 12px var(--f-mono); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums }
+.tl b { display: block; font-weight: 600 }
+.tl span { color: var(--muted); font-size: 14px }
+.tl li.now time { color: var(--t-xl) }
+.tl .award { display: table; margin-top: 8px; padding: 4px 10px; border-radius: 6px; font: 600 13px/1.4 var(--f-body); color: var(--ink); background: color-mix(in srgb, var(--mark) 28%, var(--surface)); border: 1px solid color-mix(in srgb, var(--mark) 65%, var(--line)) }
+.stack { display: flex; flex-direction: column; gap: 20px }
+.certhead { margin: 26px 0 16px; padding-top: 22px; border-top: 1px solid var(--line) }
+.certhead:first-child { margin-top: 0; padding-top: 0; border-top: 0 }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px 24px }
+.certs li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; font-size: 14.5px; align-items: center }
+.certs button { all: unset; cursor: zoom-in; display: block; border-radius: 6px }
+.certs button img { display: block; width: 84px; height: 62px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff }
+.certs button:hover img, .certs button:focus-visible img { outline: 2px solid var(--accent); outline-offset: 1px }
+.certs b { display: block; font-weight: 600; line-height: 1.3 }
+.certs a { font-size: 13px; font-weight: 500 }
+.certs small { display: block; color: var(--muted); font-size: 12px }
+.contact { background: var(--ink); color: var(--bg); border-radius: 16px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center }
+.contact h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800 }
+.contact p { margin: 10px 0 0; opacity: .8; max-width: 52ch }
+.contact .links { display: flex; flex-direction: column; gap: 10px }
+.contact .btn { justify-content: space-between; background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 30%, transparent) }
+.contact .btn:hover { border-color: var(--bg) }
+.contact .btn.primary { background: var(--mark); color: #131926; border-color: var(--mark) }
+.contact .btn small { font: 400 12px var(--f-mono); opacity: .75 }
+@media (max-width: 1000px) { .bring { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 760px) { .cv, .contact { grid-template-columns: 1fr } }
+@media (max-width: 520px) { .bring { grid-template-columns: 1fr } .tl li { grid-template-columns: 72px 1fr } .skills { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
+
+footer { padding-block: 36px 48px; color: var(--muted); font-size: 13px }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px }
+
+@media (max-width: 900px) {
+  .top .wrap { grid-template-columns: 1fr; gap: 28px }
+  .viewer { grid-template-columns: 1fr }
+  .dlist { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line) }
+  .dlist button { flex: none; max-width: 220px }
+  .dlist button[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--c) }
+  #proj .pbody { grid-template-columns: 1fr }
+  .search { margin-left: 0; max-width: none }
+}
+@media (max-width: 520px) {
+  header.top { padding-block: 28px 20px }
+  .shot { padding: 10px } .shot .zoom { display: none }
+  .gal { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none } .card:hover { transform: none } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="who">
+      <img class="me" src="img/profile.webp" width="312" height="312" alt="Manisha Mali">
+      <div class="open"><span class="pulse" aria-hidden="true"></span>Open to Data Analyst roles</div>
+      <h1><span>Manisha</span> Mali</h1>
+      <p class="role">Data Analyst · Power BI · SQL · Python · Excel · Tableau</p>
+      <p>I love the moment a messy dataset starts telling a story. With a Master of Information Systems from Deakin University, a start in software development and years of customer-facing work, I turn raw data into dashboards and findings that people can act on. These 28 projects show how I clean data, ask business questions and build reports.</p>
+      <div class="glance"><span><b>28</b> projects</span><span><b>9</b> BI dashboards</span><span><b>181</b> charts</span><span><b>17</b> certifications</span></div>
+      <div class="links">
+        <a class="btn primary" href="#dashboards">See my dashboards</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="ledger" aria-label="Projects by tool">
+      <div class="fx"><span>fx</span><b>=COUNTIF(projects, tool)</b></div>
+      <table>
+        <thead><tr><th></th><th>A · Tool</th><th>B · Projects</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="shead"><div><div class="label">Why work with me</div><h2>What I bring to your team</h2></div></div>
+      <div class="bring">
+        <article><div class="label">Data quality</div><h3>I clean data before I chart it</h3><p>Every project records what I removed, what I kept and why, so the numbers can be trusted.</p>
+          <div class="proof">Hotel bookings: kept 31,994 flagged duplicates, because dropping them would have cut the cancellation rate from 37% to 27%.</div></article>
+        <article><div class="label">Tool range</div><h3>One question, four BI tools</h3><p>I rebuilt the same HR and Play Store case studies in Power BI, Tableau, Looker Studio and Excel, so I can work in your team's stack from day one.</p>
+          <div class="proof">9 dashboards · DAX, calculated fields, blends, Power Query</div></article>
+        <article><div class="label">Business focus</div><h3>Findings people can act on</h3><p>I start from the business question and finish with a recommendation, not just a chart.</p>
+          <div class="proof">Porter: at peak hours, orders per partner matters far more than how many partners are on shift.</div></article>
+        <article><div class="label">Background</div><h3>Technical roots, people skills</h3><p>I started as a software developer, then spent years in sales, admin and customer service. I know how to gather requirements and explain results to non-technical people.</p>
+          <div class="proof">Master of Information Systems, Deakin University · BE, MIT</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboards">
+    <div class="wrap">
+      <div class="shead">
+        <div><div class="label">Dashboards</div><h2>BI dashboards</h2>
+        <p>Interactive reports built in Power BI, Tableau, Looker Studio and Excel. Pick one, step through its pages, and click a screenshot to view it full size.</p></div>
+      </div>
+      <div class="viewer">
+        <div class="dlist" id="dlist" role="tablist" aria-label="Dashboards"></div>
+        <div class="stage" id="stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="shead">
+        <div><div class="label">All projects</div><h2>Projects</h2>
+        <p>Every project, with a summary and its key findings. Open a project to browse all of its charts.</p></div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter by tool"></div>
+        <label class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="search" placeholder="Search projects, e.g. attrition" aria-label="Search projects"></label>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="shead"><div><div class="label">Skills</div><h2>Skills, with the proof</h2>
+        <p>Each skill links to the projects where I used it. Click a project to open it.</p></div></div>
+      <div class="skills" id="skillgrid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="shead"><div><div class="label">Background</div><h2>Experience and education</h2></div></div>
+      <div class="cv">
+        <div class="panel"><h3>Work experience</h3>
+          <ol class="tl">
+            <li><time>Mar to Dec 2025</time><div><b>Customer Service Executive Officer</b><span>Transcom</span><em class="award">Award: Highest Revenue Generator</em></div></li>
+            <li><time>May 2023</time><div><b>Sales Associate</b><span>Tech Mahindra (One NZ account)</span></div></li>
+            <li><time>Dec 2021</time><div><b>Administration Assistant</b><span>Melbourne Office Supplies</span></div></li>
+            <li><time>Jun 2018</time><div><b>Software Developer</b><span>ShivMani InfoTech Pvt. Ltd.</span></div></li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="panel"><h3>Education</h3>
+            <ol class="tl">
+              <li><time>Master's</time><div><b>Master of Information Systems</b><span>Deakin University</span></div></li>
+              <li><time>Bachelor's</time><div><b>Bachelor of Engineering (BE)</b><span>Maharashtra Institute of Technology</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px"><h3>Certifications</h3>
+        <div id="certs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div><div class="label" style="color:inherit;opacity:.7">Hiring a data analyst?</div><h2>Let's talk about your data</h2>
+          <p>I'm ready to start in a Data Analyst, Reporting Analyst or BI Analyst role. I'd love to hear what questions your team is trying to answer.</p></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/manishamali14" target="_blank" rel="noopener">GitHub <small>github.com/manishamali14</small></a>
+          <a class="btn" href="https://www.kaggle.com/manishamali" target="_blank" rel="noopener">Kaggle <small>kaggle.com/manishamali</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Manisha Mali · Data Analyst · github.com/manishamali14</span><span>Summaries and figures come from each repository's README.</span></div></footer>
+
+<dialog id="proj" aria-labelledby="ptitle"><div class="sheet" id="psheet"></div></dialog>
+<dialog id="lb" aria-label="Image viewer">
+  <div class="lbin">
+    <div class="lbbar"><div class="lbcap" id="lbcap"></div>
+      <button class="x" id="lbclose" aria-label="Close image viewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+    <div class="lbimg"><img id="lbimg" alt="">
+      <button class="x nav prev" id="lbprev" aria-label="Previous image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button class="x nav next" id="lbnext" aria-label="Next image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const P = [{"repo": "E-Commerce_Sales_Analysis_Dashboard", "title": "E-Commerce Sales", "tools": ["Power BI"], "domain": "Retail", "dash": true, "summary": "A seven-page Power BI report on Amazon India apparel sales, covering sales, customers, finance, logistics, products and returns.", "data": "128,943 order items, 31 March to 29 June 2022, cleaned in Python. Power Query, DAX measures, a Date table, synced filters and a state drillthrough page.", "findings": ["₹1.87 crore is confirmed delivered. Another ₹5.10 crore is shipped with no delivery update, so it is reported separately.", "Sales per day fell 11.5% in May and 6.9% in June because there were fewer orders.", "Set and Kurta make up 77% of the sales amount.", "About 1 in 7 items is cancelled (14.33%): Merchant 17.71%, Amazon 12.86%.", "6.35% of items with a final outcome were returned, with XS and S highest among the main sizes."], "nb": "https://colab.research.google.com/drive/1mADWL0uNRAuQhy9xBxRrLk4fdxeAZDeL", "images": [{"src": "img/e-commerce-sales-analysis-dashboard--sales-overview.webp", "w": 1340, "h": 753, "cap": "Sales overview"}, {"src": "img/e-commerce-sales-analysis-dashboard--customer-insights.webp", "w": 1340, "h": 753, "cap": "Customer insights"}, {"src": "img/e-commerce-sales-analysis-dashboard--financial-performance.webp", "w": 1340, "h": 753, "cap": "Financial performance"}, {"src": "img/e-commerce-sales-analysis-dashboard--logistics-and-fulfilment.webp", "w": 1340, "h": 753, "cap": "Logistics and fulfilment"}, {"src": "img/e-commerce-sales-analysis-dashboard--product-and-inventory.webp", "w": 1340, "h": 753, "cap": "Product and inventory"}, {"src": "img/e-commerce-sales-analysis-dashboard--returns-and-cancellations.webp", "w": 1340, "h": 753, "cap": "Returns and cancellations"}], "id": "e-commerce-sales-analysis-dashboard", "url": "https://github.com/manishamali14/E-Commerce_Sales_Analysis_Dashboard"}, {"repo": "HR_Attrition_PowerBI", "title": "HR Attrition", "tools": ["Power BI"], "domain": "HR", "dash": true, "summary": "A Power BI report for the Adecco India case study (DACS12), built around 20 questions on why junior staff, especially in Sales, keep leaving.", "data": "IBM HR Analytics data, 1,470 employees × 35 columns. Cleaned in Power Query, measures and a t-test in DAX, plus a department drillthrough page.", "findings": ["Overall attrition is 16.12% (237 of 1,470).", "416 people (28.3%) work overtime and they leave at 30.5%, against 10.4% for everyone else.", "Top factors by correlation: total working years, job level and years in current role, all negative.", "Sales staff who work overtime are the worst group at 37.5%."], "images": [{"src": "img/hr-attrition-powerbi--hr-1.webp", "w": 1214, "h": 741, "cap": "Basic questions 1 to 5"}, {"src": "img/hr-attrition-powerbi--hr-2.webp", "w": 1214, "h": 741, "cap": "Basic questions 6 to 10"}, {"src": "img/hr-attrition-powerbi--hr-3.webp", "w": 1214, "h": 741, "cap": "Medium questions 1 to 5"}, {"src": "img/hr-attrition-powerbi--hr-4.webp", "w": 1214, "h": 741, "cap": "Medium questions 6 to 10"}, {"src": "img/hr-attrition-powerbi--hr-5.webp", "w": 1320, "h": 741, "cap": "Department drillthrough"}], "id": "hr-attrition-powerbi", "url": "https://github.com/manishamali14/HR_Attrition_PowerBI"}, {"repo": "HR_Analysis_Tableau", "title": "HR Attrition", "tools": ["Tableau"], "domain": "HR", "dash": true, "summary": "The same Adecco HR case study rebuilt in Tableau as four linked dashboards: overview, attrition drivers, job satisfaction and performance.", "data": "1,470 employees × 35 columns. Groups for age, tenure, income and distance; an Attrition Flag field drives most calculations.", "findings": ["About 1 in 6 employees has left, and Sales is the worst department.", "Junior Sales Representatives (job level 1): 32 of 76 have left (42%), rising to 73% for those on overtime.", "Leavers are younger, earn around 30% less and are more likely to be single, on overtime and without stock options.", "Frequent travellers are just as satisfied as everyone else but leave three times more."], "images": [{"src": "img/hr-analysis-tableau--hr-tw1.webp", "w": 1380, "h": 892, "cap": "Overview"}, {"src": "img/hr-analysis-tableau--hr-tw2.webp", "w": 1384, "h": 885, "cap": "Attrition drivers"}, {"src": "img/hr-analysis-tableau--hr-tw3.webp", "w": 1383, "h": 883, "cap": "Job satisfaction"}, {"src": "img/hr-analysis-tableau--hr-tw4.webp", "w": 1381, "h": 885, "cap": "Performance"}], "id": "hr-analysis-tableau", "url": "https://github.com/manishamali14/HR_Analysis_Tableau"}, {"repo": "IBM-HR-Attrition-Analytics-Dashboard-LookerStudio", "title": "IBM HR Attrition", "tools": ["Looker Studio"], "domain": "HR", "dash": true, "summary": "A two-page interactive Looker Studio dashboard showing which employees leave, why they might be leaving and what HR can do about it.", "data": "1,470 employees × 35 columns from Kaggle, held in Google Sheets. Calculated fields and CASE statements for attrition rate, age group and income bracket.", "findings": ["Sales has the highest attrition rate at 20.6%, then HR (19.1%) and R&D (13.8%).", "Employees aged 18 to 25 leave the most at 35.8%, more than double the 16.1% company average.", "Attrition is nearly 30% for people earning below 3K and under 10% in the high income group.", "Women in HR have 30% attrition, the highest of any department and gender group."], "live": "https://datastudio.google.com/reporting/b53fb952-be57-4831-82cd-1b9e0f2b721a/page/raz9F", "images": [{"src": "img/ibm-hr-attrition-analytics-dashboard-lookerstudio--ibm-attrition-rate1.webp", "w": 1345, "h": 754, "cap": "Attrition overview, page 1"}, {"src": "img/ibm-hr-attrition-analytics-dashboard-lookerstudio--ibm-attrition-rate2.webp", "w": 1347, "h": 757, "cap": "Attrition overview, page 2"}], "id": "ibm-hr-attrition-analytics-dashboard-lookerstudio", "url": "https://github.com/manishamali14/IBM-HR-Attrition-Analytics-Dashboard-LookerStudio"}, {"repo": "HRAnalysis", "title": "Adecco HR Analysis", "tools": ["Excel"], "domain": "HR", "dash": true, "summary": "The Excel version of the HR attrition study: raw data to guided questions to a summary dashboard with KPIs and pivot charts.", "data": "1,470 employees × 35 columns. Power Query, PivotTables with a calculated field, CORREL and T.TEST, feeding a dashboard with 8 KPI cards and 6 charts.", "findings": ["Junior Sales staff (job level 1) leave at 42.1%, about 2.6 times the company average.", "Overtime workers leave at 30.5%, against 10.4% for everyone else.", "Almost 30% of people in their first two years leave.", "Overtime, total working years and job level are the factors most linked to attrition, though all the correlations are weak."], "images": [{"src": "img/hranalysis--adecco-hr-dashboard.webp", "w": 1642, "h": 1547, "cap": "Excel summary dashboard"}], "id": "hranalysis", "url": "https://github.com/manishamali14/HRAnalysis"}, {"repo": "GooglePlayStorePowerBI", "title": "App Insights Unlocked", "tools": ["Power BI"], "domain": "Apps", "dash": true, "summary": "An end-to-end Power BI report on 10,000+ Google Play apps and 29,000+ reviews, looking at what drives ratings, installs and sentiment.", "data": "Kaggle Google Play Store data: 10,841 apps and 64,295 reviews. Power Query cleaning, DAX measures, rankings and correlations.", "findings": ["Game, Communication, Social, Productivity and Tools hold 62.83% of all 146.63 billion installs.", "Events (4.44), Education (4.38) and Art & Design (4.36) have the best average ratings, though they are not the biggest categories.", "Bugs and crashes come up in 16.7% of reviews for low rated apps, double the 8.3% for high rated ones.", "Reviews are 64% positive, 21% negative and 15% neutral."], "images": [{"src": "img/googleplaystorepowerbi--overview.webp", "w": 1340, "h": 753, "cap": "Overview"}, {"src": "img/googleplaystorepowerbi--category-and-genre.webp", "w": 1340, "h": 753, "cap": "Category and genre"}, {"src": "img/googleplaystorepowerbi--content-rating.webp", "w": 1340, "h": 753, "cap": "Content rating"}, {"src": "img/googleplaystorepowerbi--prize-and-size-effect.webp", "w": 1340, "h": 753, "cap": "Price and size"}, {"src": "img/googleplaystorepowerbi--update-trend.webp", "w": 1340, "h": 753, "cap": "Update trends"}, {"src": "img/googleplaystorepowerbi--review-and-sentiment.webp", "w": 1340, "h": 753, "cap": "Reviews and sentiment"}], "id": "googleplaystorepowerbi", "url": "https://github.com/manishamali14/GooglePlayStorePowerBI"}, {"repo": "Google-Play-Store-App-Insights-Tableau", "title": "Play Store App Insights", "tools": ["Tableau", "Excel"], "domain": "Apps", "dash": true, "summary": "The Play Store case study in Tableau: 25 questions across five dashboards on categories, pricing, reviews and update trends.", "data": "10,841 apps and 64,295 reviews. Cleaned in Power Query (542 garbled names fixed, 483 duplicate apps removed), analysed in Tableau Public.", "findings": ["Average rating is 4.19 and 78% of rated apps score 4.0 or above.", "92.6% of apps are free. Free apps average 437,328 reviews against 11,901 for paid.", "Installs and rating barely correlate (0.05).", "Game (31.5B), Communication (24.2B) and Social (12.5B) lead installs."], "images": [{"src": "img/google-play-store-app-insights-tableau--overview.webp", "w": 1426, "h": 780, "cap": "Overview"}, {"src": "img/google-play-store-app-insights-tableau--category-analysis.webp", "w": 1411, "h": 831, "cap": "Category analysis"}, {"src": "img/google-play-store-app-insights-tableau--price-and-content-analysis.webp", "w": 1411, "h": 837, "cap": "Price and content analysis"}, {"src": "img/google-play-store-app-insights-tableau--review-and-rating.webp", "w": 1416, "h": 825, "cap": "Review and rating"}, {"src": "img/google-play-store-app-insights-tableau--trendovertime.webp", "w": 1405, "h": 775, "cap": "Trend over time"}], "id": "google-play-store-app-insights-tableau", "url": "https://github.com/manishamali14/Google-Play-Store-App-Insights-Tableau"}, {"repo": "GooglePlayStoreLookerStudio1", "title": "Play Store Analysis", "tools": ["Looker Studio", "Excel"], "domain": "Apps", "dash": true, "summary": "The Play Store case study rebuilt in Looker Studio to compare it with Power BI. Four linked pages, including a blended review sentiment page.", "data": "10,841 apps and 64,295 reviews. Row removal done in Excel; calculated fields and a reviews-to-apps blend in Looker Studio.", "findings": ["Popularity is not quality: installs and rating correlate at about 0.05.", "Paid apps hold at 4.2–4.3 up to $50, then drop to 3.91.", "Apps rated 4.5+ get about 70% positive reviews; apps under 4.0 get 53%.", "Ads and crashes drive complaints. Games get the harshest feedback (about 35% negative)."], "live": "https://datastudio.google.com/s/n8b1Q6BSuSY", "images": [{"src": "img/googleplaystorelookerstudio1--overview.webp", "w": 1697, "h": 2113, "cap": "Overview"}, {"src": "img/googleplaystorelookerstudio1--advanced-insights.webp", "w": 1697, "h": 2250, "cap": "Advanced insights"}, {"src": "img/googleplaystorelookerstudio1--performance-drivers.webp", "w": 1697, "h": 2524, "cap": "Performance drivers"}, {"src": "img/googleplaystorelookerstudio1--user-sentiment.webp", "w": 1852, "h": 2170, "cap": "User sentiment"}], "id": "googleplaystorelookerstudio1", "url": "https://github.com/manishamali14/GooglePlayStoreLookerStudio1"}, {"repo": "PorterProject", "title": "Porter Delivery Times", "tools": ["Excel"], "domain": "Logistics", "dash": true, "summary": "An Excel study of food delivery orders for Porter (case study DACS09), looking for what slows deliveries down and where to improve.", "data": "197,421 orders × 14 columns, Jan–Feb 2015. Power Query, XLOOKUP, FILTER, CORREL, SLOPE, pivot tables and a KPI dashboard.", "findings": ["Only 13% of orders arrive within 30 minutes; the median is about 44 minutes.", "47% of orders come in during hours 1–3, likely the dinner rush.", "At peak hours, orders per partner matters much more than partners on shift.", "Monday and Saturday are slowest; Wednesday is fastest."], "images": [{"src": "img/porterproject--dashboard.webp", "w": 2000, "h": 1566, "cap": "Excel delivery dashboard"}], "id": "porterproject", "url": "https://github.com/manishamali14/PorterProject"}, {"repo": "E-Commerce-Sales-Analysis", "title": "E-Commerce Sales EDA", "tools": ["Python"], "domain": "Retail", "summary": "The Python analysis behind the E-Commerce Sales dashboard: cleaning, five areas of analysis and recommendations on Amazon India apparel orders.", "data": "128,949 rows × 23 columns, 31 March to 29 June 2022. Fixed mixed date formats, merged 70 state spellings into 38 and kept median-filled amounts out of every sales figure.", "findings": ["Average order value rose from ₹672 in April to ₹708 in June, so the sales drop came from fewer orders, not lower spending.", "From April to June, Set sales fell 30.6% while Western Dress grew 26.8%.", "Set and Kurta sell almost the same units, but Set earns ₹832 a unit and Kurta ₹455.", "Merchant orders are cancelled more than Amazon orders in every month.", "63.4% of postal codes that ordered in April ordered again in May."], "nb": "https://colab.research.google.com/drive/1mADWL0uNRAuQhy9xBxRrLk4fdxeAZDeL", "images": [{"src": "img/e-commerce-sales-analysis--sales-by-category.webp", "w": 697, "h": 475, "cap": "Sales by category"}, {"src": "img/e-commerce-sales-analysis--monthly-sales.webp", "w": 929, "h": 408, "cap": "Monthly sales"}, {"src": "img/e-commerce-sales-analysis--weekly-sales.webp", "w": 916, "h": 445, "cap": "Weekly sales"}, {"src": "img/e-commerce-sales-analysis--top-states.webp", "w": 824, "h": 393, "cap": "Top 10 states"}, {"src": "img/e-commerce-sales-analysis--order-status.webp", "w": 597, "h": 504, "cap": "Order status"}, {"src": "img/e-commerce-sales-analysis--units-by-size.webp", "w": 713, "h": 393, "cap": "Units by size"}, {"src": "img/e-commerce-sales-analysis--amount-outliers.webp", "w": 580, "h": 435, "cap": "Amount outliers"}], "id": "e-commerce-sales-analysis", "url": "https://github.com/manishamali14/E-Commerce-Sales-Analysis"}, {"repo": "SQL-Retail-Sales-Analysis", "title": "Retail Sales Analysis", "tools": ["SQL"], "domain": "Retail", "summary": "An end-to-end MySQL project that cleans and analyses sales transactions, customer profiles and product inventory.", "data": "Three tables: sales transactions, customer profiles, product inventory. Covers duplicates, price discrepancies, nulls and date cleaning.", "findings": ["Home & Kitchen leads category sales at ₹217,756, ahead of Electronics at ₹177,548.", "Revenue is spread across the catalogue; the top product made ₹9,450.", "Monthly sales swing from about ₹104,300 down to ₹91,000.", "559 customers fall in the \"Med\" segment and 423 in \"Low\"."], "images": [{"src": "img/sql-retail-sales-analysis--10-daily-sales-trend.webp", "w": 735, "h": 418, "cap": "Daily sales trend"}, {"src": "img/sql-retail-sales-analysis--01-duplicate-transactions.webp", "w": 1015, "h": 408, "cap": "Duplicate transactions"}, {"src": "img/sql-retail-sales-analysis--02a-price-discrepancy-before-fix.webp", "w": 619, "h": 415, "cap": "Price discrepancy before fix"}, {"src": "img/sql-retail-sales-analysis--02b-price-discrepancy-after-fix.webp", "w": 1020, "h": 415, "cap": "Price discrepancy after fix"}, {"src": "img/sql-retail-sales-analysis--03-null-values-replaced.webp", "w": 610, "h": 423, "cap": "Null values replaced"}, {"src": "img/sql-retail-sales-analysis--04-transaction-date-cleaned.webp", "w": 1317, "h": 415, "cap": "Transaction date cleaned"}, {"src": "img/sql-retail-sales-analysis--05-total-sales-per-product.webp", "w": 589, "h": 427, "cap": "Total sales per product"}, {"src": "img/sql-retail-sales-analysis--06-transactions-per-customer.webp", "w": 427, "h": 415, "cap": "Transactions per customer"}, {"src": "img/sql-retail-sales-analysis--07-category-performance.webp", "w": 660, "h": 184, "cap": "Category performance"}, {"src": "img/sql-retail-sales-analysis--08-top-10-products-by-revenue.webp", "w": 394, "h": 324, "cap": "Top 10 products by revenue"}, {"src": "img/sql-retail-sales-analysis--09-least-10-products-by-units-sold.webp", "w": 343, "h": 328, "cap": "Least 10 products by units sold"}, {"src": "img/sql-retail-sales-analysis--11-month-on-month-growth.webp", "w": 814, "h": 252, "cap": "Month on month growth"}, {"src": "img/sql-retail-sales-analysis--12-high-value-frequent-customers.webp", "w": 676, "h": 420, "cap": "High value frequent customers"}, {"src": "img/sql-retail-sales-analysis--13-low-frequency-customers.webp", "w": 676, "h": 405, "cap": "Low frequency customers"}, {"src": "img/sql-retail-sales-analysis--14-repeat-product-purchases.webp", "w": 493, "h": 406, "cap": "Repeat product purchases"}, {"src": "img/sql-retail-sales-analysis--15-customer-purchase-duration.webp", "w": 780, "h": 399, "cap": "Customer purchase duration"}, {"src": "img/sql-retail-sales-analysis--16-customer-segmentation.webp", "w": 354, "h": 159, "cap": "Customer segmentation"}], "id": "sql-retail-sales-analysis", "url": "https://github.com/manishamali14/SQL-Retail-Sales-Analysis"}, {"repo": "E-Commerce-Data-Analysis-SQL", "title": "E-Commerce Analysis", "tools": ["SQL"], "domain": "Retail", "summary": "A SQL case study answering 24 business questions on an e-commerce company’s customers, products, orders and order details.", "data": "Customers, Products, Orders and OrderDetails tables in MySQL Workbench. Two corrections to the original analysis are documented.", "findings": ["Most customers place very few orders, so retention has more upside than acquisition.", "Electronics reaches the most customers (79), ahead of Wearable Tech (61).", "Product 1 earns ₹1,620,000, over 4× Product 8 with the same purchase pattern.", "Monthly sales swing from −74.53% to +146.92% with no sustained trend."], "images": [{"src": "img/e-commerce-data-analysis-sql--09-mom-sales-percent-change.webp", "w": 462, "h": 375, "cap": "Month-on-month sales percent change"}, {"src": "img/e-commerce-data-analysis-sql--01-desc-customers.webp", "w": 616, "h": 159, "cap": "Describe customers"}, {"src": "img/e-commerce-data-analysis-sql--02-desc-products.webp", "w": 604, "h": 184, "cap": "Describe products"}, {"src": "img/e-commerce-data-analysis-sql--03-desc-orders.webp", "w": 622, "h": 184, "cap": "Describe orders"}, {"src": "img/e-commerce-data-analysis-sql--04-desc-orderdetails.webp", "w": 652, "h": 186, "cap": "Describe orderdetails"}, {"src": "img/e-commerce-data-analysis-sql--05-top-3-cities-by-customers.webp", "w": 391, "h": 162, "cap": "Top 3 cities by customers"}, {"src": "img/e-commerce-data-analysis-sql--06-order-frequency-distribution.webp", "w": 397, "h": 259, "cap": "Order frequency distribution"}, {"src": "img/e-commerce-data-analysis-sql--07-avg-qty2-high-revenue-products.webp", "w": 499, "h": 135, "cap": "Avg qty 2 high revenue products"}, {"src": "img/e-commerce-data-analysis-sql--08-unique-customers-by-category.webp", "w": 421, "h": 165, "cap": "Unique customers by category"}, {"src": "img/e-commerce-data-analysis-sql--10-mom-avg-order-value-change.webp", "w": 504, "h": 372, "cap": "Month-on-month avg order value change"}, {"src": "img/e-commerce-data-analysis-sql--11-fastest-turnover-products.webp", "w": 361, "h": 210, "cap": "Fastest turnover products"}, {"src": "img/e-commerce-data-analysis-sql--12-products-below-40pct-customer-reach.webp", "w": 639, "h": 138, "cap": "Products below 40pct customer reach"}, {"src": "img/e-commerce-data-analysis-sql--13-new-customers-per-month.webp", "w": 486, "h": 373, "cap": "New customers per month"}, {"src": "img/e-commerce-data-analysis-sql--14-top-3-months-by-sales.webp", "w": 277, "h": 159, "cap": "Top 3 months by sales"}], "id": "e-commerce-data-analysis-sql", "url": "https://github.com/manishamali14/E-Commerce-Data-Analysis-SQL"}, {"repo": "CPI_Analysis", "title": "India CPI 2013–2023", "tools": ["Excel"], "domain": "Economics", "summary": "An Excel analysis of India’s Consumer Price Index for rural, urban and combined sectors, January 2013 to April 2023.", "data": "MoSPI all-India CPI index values by category and sector. 45 sheets covering cleaning, lookups and analysis.", "findings": ["Food and Beverages contributes the largest share of the General Index in every sector.", "Inflation rose from 2019, peaked in 2020–2021 and declined into 2023.", "Healthcare inflation was highest in 2021.", "Also covers COVID-19 impact and crude oil prices against CPI categories."], "images": [], "id": "cpi-analysis", "url": "https://github.com/manishamali14/CPI_Analysis"}, {"repo": "ExcelProjectAllPractice", "title": "Superstore Excel Workbook", "tools": ["Excel"], "domain": "Retail", "summary": "An Excel assignment from the Jobaaj program working through 12 modules, from basic formulas to pivot tables, lookups and VBA macros.", "data": "Sample Superstore: 9,994 orders from 2014 to 2017, $2,297,200.86 in total sales, loaded with Power Query.", "findings": ["2017 was the best year with $733,215 in sales; November was the strongest month.", "Sales grew about 14.8% a year from 2014 to 2017.", "Orders with no discount never lost money; above a 20% discount the store loses money overall.", "Technology is the best category, with a margin of about 17%. Tables lose around $17.7K."], "images": [], "id": "excelprojectallpractice", "url": "https://github.com/manishamali14/ExcelProjectAllPractice"}, {"repo": "EDA_Google_Play_Store", "title": "Play Store EDA", "tools": ["Python"], "domain": "Apps", "summary": "The Python version of the Play Store study: 25 questions at basic, medium and advanced levels, including TextBlob sentiment.", "data": "About 10,800 apps (10,357 after removing duplicates) and 64,000 reviews.", "findings": ["92.6% of apps are free and the average rating is 4.19.", "Game, Communication and Tools get the most installs.", "Free apps get around 37 times more reviews than paid apps.", "The biggest complaints are crashes, bugs and bad updates."], "images": [{"src": "img/eda-google-play-store--m2-average-rating-by-category.webp", "w": 990, "h": 990, "cap": "Average rating by category"}, {"src": "img/eda-google-play-store--a1-top10-rated-reviews-installs.webp", "w": 1390, "h": 590, "cap": "Top10 rated reviews installs"}, {"src": "img/eda-google-play-store--a2-updates-by-month.webp", "w": 890, "h": 490, "cap": "Updates by month"}, {"src": "img/eda-google-play-store--a2-updates-by-year.webp", "w": 890, "h": 490, "cap": "Updates by year"}, {"src": "img/eda-google-play-store--a2-updates-per-month-over-time.webp", "w": 1190, "h": 490, "cap": "Updates per month over time"}, {"src": "img/eda-google-play-store--a3-rating-by-install-range.webp", "w": 990, "h": 490, "cap": "Rating by install range"}, {"src": "img/eda-google-play-store--a4-review-themes.webp", "w": 989, "h": 590, "cap": "Review themes"}, {"src": "img/eda-google-play-store--a4-sentiment-comparison.webp", "w": 890, "h": 490, "cap": "Sentiment comparison"}, {"src": "img/eda-google-play-store--a5-genre-ratings.webp", "w": 1390, "h": 590, "cap": "Genre ratings"}, {"src": "img/eda-google-play-store--b10-apps-updated-by-year.webp", "w": 890, "h": 490, "cap": "Apps updated by year"}, {"src": "img/eda-google-play-store--b2-top-categories.webp", "w": 989, "h": 590, "cap": "Top categories"}, {"src": "img/eda-google-play-store--b3-app-size-distribution.webp", "w": 990, "h": 490, "cap": "App size distribution"}, {"src": "img/eda-google-play-store--b4-free-vs-paid.webp", "w": 568, "h": 590, "cap": "Free vs paid"}, {"src": "img/eda-google-play-store--b5-content-rating.webp", "w": 890, "h": 490, "cap": "Content rating"}, {"src": "img/eda-google-play-store--b6-top5-installed.webp", "w": 890, "h": 490, "cap": "Top5 installed"}, {"src": "img/eda-google-play-store--b8-average-reviews-free-vs-paid.webp", "w": 690, "h": 490, "cap": "Average reviews free vs paid"}, {"src": "img/eda-google-play-store--b9-average-app-size-by-category.webp", "w": 990, "h": 890, "cap": "Average app size by category"}, {"src": "img/eda-google-play-store--m10-top5-categories-installs.webp", "w": 889, "h": 490, "cap": "Top5 categories installs"}, {"src": "img/eda-google-play-store--m1-installs-vs-rating.webp", "w": 990, "h": 590, "cap": "Installs vs rating"}, {"src": "img/eda-google-play-store--m3-price-vs-rating.webp", "w": 890, "h": 490, "cap": "Price vs rating"}, {"src": "img/eda-google-play-store--m4-rating-by-content-rating.webp", "w": 990, "h": 490, "cap": "Rating by content rating"}, {"src": "img/eda-google-play-store--m5-top-genres-over-1m-installs.webp", "w": 990, "h": 590, "cap": "Top genres over 1m installs"}, {"src": "img/eda-google-play-store--m6-days-since-last-update.webp", "w": 990, "h": 490, "cap": "Days since last update"}, {"src": "img/eda-google-play-store--m7-app-size-vs-installs.webp", "w": 990, "h": 590, "cap": "App size vs installs"}, {"src": "img/eda-google-play-store--m8-top-reviewed-apps.webp", "w": 990, "h": 590, "cap": "Top reviewed apps"}, {"src": "img/eda-google-play-store--m9-content-rating-free-vs-paid.webp", "w": 888, "h": 590, "cap": "Content rating free vs paid"}], "id": "eda-google-play-store", "url": "https://github.com/manishamali14/EDA_Google_Play_Store"}, {"repo": "EDA_Hotel_Booking", "title": "Hotel Booking Cancellations", "tools": ["Python"], "domain": "Hospitality", "summary": "Why so many bookings get cancelled, what drives room prices and when two Portuguese hotels are busiest.", "data": "Hotel Booking Demand: 119,390 bookings × 32 columns, July 2015 to August 2017.", "findings": ["37% of bookings were cancelled: City Hotel 41.7%, Resort Hotel 27.8%.", "Each past cancellation raises the odds of cancelling again about 18 times.", "19% of bookings made within 30 days were cancelled, against 68% of those made over a year ahead.", "Average ADR rose from 87 in 2015 to 115 in 2017."], "images": [{"src": "img/eda-hotel-booking--cancellation-by-lead-time.webp", "w": 948, "h": 588, "cap": "Cancellation by lead time"}, {"src": "img/eda-hotel-booking--adr-by-year.webp", "w": 948, "h": 588, "cap": "ADR by year"}, {"src": "img/eda-hotel-booking--bookings-by-month.webp", "w": 1188, "h": 588, "cap": "Bookings by month"}, {"src": "img/eda-hotel-booking--cancellation-by-hotel.webp", "w": 828, "h": 588, "cap": "Cancellation by hotel"}, {"src": "img/eda-hotel-booking--cancellation-by-month.webp", "w": 1188, "h": 588, "cap": "Cancellation by month"}, {"src": "img/eda-hotel-booking--cancellation-factors.webp", "w": 948, "h": 708, "cap": "Cancellation factors"}, {"src": "img/eda-hotel-booking--revenue-by-month.webp", "w": 1188, "h": 588, "cap": "Revenue by month"}], "id": "eda-hotel-booking", "url": "https://github.com/manishamali14/EDA_Hotel_Booking"}, {"repo": "EDA_Heart_Disease_Analysis", "title": "Heart Disease Risk", "tools": ["Python"], "domain": "Health", "summary": "Which factors are linked to heart disease, using cleaning, exploratory analysis and a logistic regression model.", "data": "Kaggle heart disease data: 1,025 rows, 302 patients after removing 723 duplicates.", "findings": ["Major vessels, chest pain type, angina, oldpeak, max heart rate and thalassemia are most linked to heart disease.", "Cholesterol, blood pressure and blood sugar show only a weak link.", "Logistic regression reached 85.2% accuracy and a ROC AUC of 0.906.", "The target coding may be reversed in this version of the dataset, so I flag results that go against medical expectations."], "images": [{"src": "img/eda-heart-disease-analysis--roc-curve.webp", "w": 567, "h": 455, "cap": "ROC curve"}, {"src": "img/eda-heart-disease-analysis--age-distribution.webp", "w": 790, "h": 490, "cap": "Age distribution"}, {"src": "img/eda-heart-disease-analysis--age-vs-cholesterol.webp", "w": 571, "h": 455, "cap": "Age vs cholesterol"}, {"src": "img/eda-heart-disease-analysis--blood-sugar-vs-heart-disease.webp", "w": 552, "h": 455, "cap": "Blood sugar vs heart disease"}, {"src": "img/eda-heart-disease-analysis--chest-pain-by-age.webp", "w": 1165, "h": 551, "cap": "Chest pain by age"}, {"src": "img/eda-heart-disease-analysis--chest-pain-types.webp", "w": 571, "h": 455, "cap": "Chest pain types"}, {"src": "img/eda-heart-disease-analysis--clinical-measurements-pairplot.webp", "w": 1301, "h": 1231, "cap": "Clinical measurements pairplot"}, {"src": "img/eda-heart-disease-analysis--confusion-matrix.webp", "w": 567, "h": 432, "cap": "Confusion matrix"}, {"src": "img/eda-heart-disease-analysis--heart-rate-by-angina.webp", "w": 571, "h": 455, "cap": "Heart rate by angina"}, {"src": "img/eda-heart-disease-analysis--major-vessels.webp", "w": 571, "h": 455, "cap": "Major vessels"}, {"src": "img/eda-heart-disease-analysis--major-vessels-vs-heart-disease.webp", "w": 552, "h": 455, "cap": "Major vessels vs heart disease"}, {"src": "img/eda-heart-disease-analysis--oldpeak-by-chest-pain.webp", "w": 567, "h": 455, "cap": "Oldpeak by chest pain"}, {"src": "img/eda-heart-disease-analysis--outliers-boxplot.webp", "w": 1209, "h": 351, "cap": "Outliers boxplot"}, {"src": "img/eda-heart-disease-analysis--risk-factors-pairplot.webp", "w": 806, "h": 741, "cap": "Risk factors pairplot"}, {"src": "img/eda-heart-disease-analysis--slope-by-chest-pain.webp", "w": 552, "h": 455, "cap": "Slope by chest pain"}, {"src": "img/eda-heart-disease-analysis--thalassemia-by-age.webp", "w": 576, "h": 455, "cap": "Thalassemia by age"}, {"src": "img/eda-heart-disease-analysis--thalassemia-vs-heart-disease.webp", "w": 552, "h": 455, "cap": "Thalassemia vs heart disease"}], "id": "eda-heart-disease-analysis", "url": "https://github.com/manishamali14/EDA_Heart_Disease_Analysis"}, {"repo": "EDA_Automotive_Insurance", "title": "Auto Insurance Fraud", "tools": ["Python"], "domain": "Insurance", "summary": "Claim patterns and how reported fraud varies by severity, incident type, vehicle make and state.", "data": "1,000 claims × 40 columns from Kaggle; 999 used after cleaning.", "findings": ["The overall fraud rate is 24.7%.", "Major Damage claims have a 60.5% fraud rate, far above other severities.", "Vehicle claims are about 72% of total claim amount for both genuine and fraudulent claims.", "Fraud rates are similar across Ohio, Indiana and Illinois."], "images": [{"src": "img/eda-automotive-insurance--fraud-rate-by-severity.webp", "w": 686, "h": 470, "cap": "Fraud rate by severity"}, {"src": "img/eda-automotive-insurance--claim-components-by-fraud-status.webp", "w": 790, "h": 490, "cap": "Claim components by fraud status"}, {"src": "img/eda-automotive-insurance--fraud-rate-by-state.webp", "w": 609, "h": 470, "cap": "Fraud rate by state"}, {"src": "img/eda-automotive-insurance--numeric-distributions.webp", "w": 1189, "h": 790, "cap": "Numeric distributions"}], "id": "eda-automotive-insurance", "url": "https://github.com/manishamali14/EDA_Automotive_Insurance"}, {"repo": "EDA-US-Election-Analysis", "title": "US Elections 1976–2020", "tools": ["Python"], "domain": "Politics", "summary": "How US presidential and Senate voting changed over 44 years, how competitive races were, and how often states split their ticket.", "data": "MIT Election Data and Science Lab: 4,287 presidential rows and 3,629 Senate rows.", "findings": ["Split-ticket voting fell from 54.5% in 1984 to 0% in 2016.", "The median presidential winning margin doubled from 8.2% (1992) to 17.1% (2016).", "Florida 2000 was the closest race, decided by under 0.01%.", "Republican vote share peaked in 1984 (58.5%), Democratic in 2008 (52.8%)."], "images": [{"src": "img/eda-us-election-analysis--split-ticket-voting.webp", "w": 989, "h": 490, "cap": "Split ticket voting"}, {"src": "img/eda-us-election-analysis--median-winning-margin.webp", "w": 889, "h": 490, "cap": "Median winning margin"}, {"src": "img/eda-us-election-analysis--presidential-vote-share.webp", "w": 989, "h": 490, "cap": "Presidential vote share"}, {"src": "img/eda-us-election-analysis--senate-seat-share-difference.webp", "w": 889, "h": 490, "cap": "Senate seat share difference"}], "id": "eda-us-election-analysis", "url": "https://github.com/manishamali14/EDA-US-Election-Analysis"}, {"repo": "EDA_IPL_Cricket_match_analysis", "title": "IPL 2008–2019", "tools": ["Python"], "domain": "Sports", "summary": "Twelve IPL seasons: team performance, whether the toss matters, venues and the top players.", "data": "756 matches and 179,078 deliveries, with team, venue and super-over fixes.", "findings": ["Mumbai Indians won the most matches (109); Chennai Super Kings had the best win rate (60.98%).", "The toss winner won only 52.3% of the time.", "V Kohli scored the most runs (5,429); SL Malinga took the most wickets (170).", "M Chinnaswamy Stadium hosted the most matches (80)."], "images": [{"src": "img/eda-ipl-cricket-match-analysis--total-wins-by-team.webp", "w": 989, "h": 690, "cap": "Total wins by team"}, {"src": "img/eda-ipl-cricket-match-analysis--matches-per-season.webp", "w": 989, "h": 590, "cap": "Matches per season"}, {"src": "img/eda-ipl-cricket-match-analysis--top-run-scorers.webp", "w": 990, "h": 690, "cap": "Top run scorers"}, {"src": "img/eda-ipl-cricket-match-analysis--top-venues.webp", "w": 990, "h": 690, "cap": "Top venues"}, {"src": "img/eda-ipl-cricket-match-analysis--top-wicket-takers.webp", "w": 990, "h": 690, "cap": "Top wicket takers"}, {"src": "img/eda-ipl-cricket-match-analysis--toss-decision.webp", "w": 690, "h": 490, "cap": "Toss decision"}, {"src": "img/eda-ipl-cricket-match-analysis--toss-impact.webp", "w": 612, "h": 345, "cap": "Toss impact"}], "id": "eda-ipl-cricket-match-analysis", "url": "https://github.com/manishamali14/EDA_IPL_Cricket_match_analysis"}, {"repo": "Netflix-analysis", "title": "Netflix Catalogue", "tools": ["Python"], "domain": "Media", "summary": "What kind of content is on Netflix and how the catalogue changed over time.", "data": "8,807 titles × 12 columns. No rows removed during cleaning.", "findings": ["Movies make up about 70% of titles.", "Additions peaked in 2019 with about 2,000 titles.", "International Movies, Dramas and Comedies are the most common genres.", "Most titles were added within a year of release."], "images": [{"src": "img/netflix-analysis--titles-added-each-year.webp", "w": 1500, "h": 750, "cap": "Titles added each year"}, {"src": "img/netflix-analysis--content-ratings.webp", "w": 1500, "h": 750, "cap": "Content ratings"}, {"src": "img/netflix-analysis--median-movie-length-by-genre.webp", "w": 1500, "h": 750, "cap": "Median movie length by genre"}, {"src": "img/netflix-analysis--movies-and-tv-shows-by-year.webp", "w": 1500, "h": 750, "cap": "Movies and TV shows by year"}, {"src": "img/netflix-analysis--movies-vs-tv-shows.webp", "w": 900, "h": 750, "cap": "Movies vs TV shows"}, {"src": "img/netflix-analysis--release-gap-by-year.webp", "w": 1500, "h": 750, "cap": "Release gap by year"}, {"src": "img/netflix-analysis--top-10-genres.webp", "w": 1500, "h": 750, "cap": "Top 10 genres"}], "id": "netflix-analysis", "url": "https://github.com/manishamali14/Netflix-analysis"}, {"repo": "Video-Games-sales-analysis", "title": "Video Game Sales", "tools": ["Python"], "domain": "Media", "summary": "Which platforms, genres, games and regions sold the most, and how sales changed over the years.", "data": "16,598 games with at least 0.01 million copies sold; sales in millions of units.", "findings": ["PS2 is the best-selling platform with 1,255.64 million units.", "Wii Sports leads at 82.74 million; all top 10 games are Nintendo titles.", "North America is about 49% of total sales.", "Sales peaked in 2008 at 678.9 million units."], "images": [{"src": "img/video-games-sales-analysis--sales-by-year.webp", "w": 1189, "h": 490, "cap": "Sales by year"}, {"src": "img/video-games-sales-analysis--correlation-heatmap.webp", "w": 910, "h": 690, "cap": "Correlation heatmap"}, {"src": "img/video-games-sales-analysis--genre-sales.webp", "w": 989, "h": 490, "cap": "Genre sales"}, {"src": "img/video-games-sales-analysis--platform-sales.webp", "w": 989, "h": 490, "cap": "Platform sales"}, {"src": "img/video-games-sales-analysis--region-sales.webp", "w": 790, "h": 490, "cap": "Region sales"}, {"src": "img/video-games-sales-analysis--sales-outliers.webp", "w": 989, "h": 590, "cap": "Sales outliers"}, {"src": "img/video-games-sales-analysis--top-10-games.webp", "w": 989, "h": 490, "cap": "Top 10 games"}], "id": "video-games-sales-analysis", "url": "https://github.com/manishamali14/Video-Games-sales-analysis"}, {"repo": "Covid-19-Analysis", "title": "COVID-19 Spread", "tools": ["Python"], "domain": "Health", "summary": "How COVID-19 spread worldwide from 22 January to 27 July 2020, and which countries and WHO regions were hit hardest.", "data": "day_wise.csv (188 rows) and full_grouped.csv (35,156 rows, 187 countries).", "findings": ["About 16.5 million cases and 654,036 deaths by 27 July 2020.", "Death rate 3.97%, recovery rate 57.45%.", "Peak day: 23 July with 282,756 new cases.", "The Americas led WHO regions with about 8.84 million cases."], "images": [{"src": "img/covid-19-analysis--03-daily-cases-trend.webp", "w": 987, "h": 590, "cap": "Daily cases trend"}, {"src": "img/covid-19-analysis--01-global-cumulative-cases.webp", "w": 988, "h": 590, "cap": "Global cumulative cases"}, {"src": "img/covid-19-analysis--02-global-daily-new-cases.webp", "w": 987, "h": 590, "cap": "Global daily new cases"}, {"src": "img/covid-19-analysis--04-global-daily-deaths.webp", "w": 987, "h": 590, "cap": "Global daily deaths"}, {"src": "img/covid-19-analysis--05-top-10-countries-by-confirmed-cases.webp", "w": 989, "h": 590, "cap": "Top 10 countries by confirmed cases"}, {"src": "img/covid-19-analysis--06-top-10-countries-by-deaths.webp", "w": 989, "h": 590, "cap": "Top 10 countries by deaths"}, {"src": "img/covid-19-analysis--07-who-region-analysis.webp", "w": 989, "h": 590, "cap": "WHO region analysis"}], "id": "covid-19-analysis", "url": "https://github.com/manishamali14/Covid-19-Analysis"}, {"repo": "US-unemoloyment-rate", "title": "US County Unemployment", "tools": ["Python"], "domain": "Economics", "summary": "Monthly unemployment for US counties from 1990 to 2016, across states, months and recessions.", "data": "885,548 monthly records for 2,885 counties in 47 states, flattened from nested JSON.", "findings": ["Nebraska had the lowest average rate (3.11%); Arizona the highest (9.27%).", "January averages 7.22%, October 5.47%.", "The peak monthly average was 10.6% in January 2010.", "San Juan County, Colorado hit 58.4% in January 1992."], "images": [{"src": "img/us-unemoloyment-rate--unemployment-over-time.webp", "w": 996, "h": 470, "cap": "Unemployment over time"}, {"src": "img/us-unemoloyment-rate--highest-county-rates.webp", "w": 989, "h": 690, "cap": "Highest county rates"}, {"src": "img/us-unemoloyment-rate--highest-unemployment-states.webp", "w": 926, "h": 547, "cap": "Highest unemployment states"}, {"src": "img/us-unemoloyment-rate--lowest-unemployment-states.webp", "w": 934, "h": 547, "cap": "Lowest unemployment states"}, {"src": "img/us-unemoloyment-rate--monthly-seasonality.webp", "w": 996, "h": 597, "cap": "Monthly seasonality"}], "id": "us-unemoloyment-rate", "url": "https://github.com/manishamali14/US-unemoloyment-rate"}, {"repo": "Agriculture-Raw-Material", "title": "Agricultural Raw Materials", "tools": ["Python"], "domain": "Economics", "summary": "Monthly prices for 12 agricultural raw materials from 1990 to 2020: growth, risk and co-movement.", "data": "361 monthly rows covering wool, copra, cotton, logs, sawnwood, hide, plywood, rubber and wood pulp.", "findings": ["Copra grew the most (about 164%), then coarse wool (about 121%).", "Soft sawnwood, copra and rubber were the most volatile.", "Six commodities peaked in 2011 or 2012.", "Month to month, only a few pairs really move together."], "images": [{"src": "img/agriculture-raw-material--price-trends.webp", "w": 1390, "h": 690, "cap": "Price trends"}, {"src": "img/agriculture-raw-material--average-price.webp", "w": 989, "h": 590, "cap": "Average price"}, {"src": "img/agriculture-raw-material--copra-moving-average.webp", "w": 1189, "h": 590, "cap": "Copra moving average"}, {"src": "img/agriculture-raw-material--highest-price.webp", "w": 989, "h": 590, "cap": "Highest price"}, {"src": "img/agriculture-raw-material--price-correlation.webp", "w": 1112, "h": 890, "cap": "Price correlation"}, {"src": "img/agriculture-raw-material--returns-correlation.webp", "w": 1100, "h": 890, "cap": "Returns correlation"}, {"src": "img/agriculture-raw-material--volatility.webp", "w": 989, "h": 590, "cap": "Volatility"}], "id": "agriculture-raw-material", "url": "https://github.com/manishamali14/Agriculture-Raw-Material"}, {"repo": "EDA_University_Ranking-_Analysis", "title": "World University Rankings", "tools": ["Python"], "domain": "Education", "summary": "The 2015 rankings from Times Higher Education, CWUR and Shanghai (ARWU) compared side by side.", "data": "Times (401), Shanghai (500) and CWUR (1,000) rankings plus OECD and World Bank education data.", "findings": ["The USA has the most ranked universities (108 in Times), then the UK (45).", "The USA holds 45 of the Times top 100 and 55 of CWUR’s.", "Research (0.93) and teaching (0.91) track the Times total score most closely.", "Harvard has the highest research score (98.6)."], "images": [{"src": "img/eda-university-ranking-analysis--02-times-vs-cwur-top100.webp", "w": 886, "h": 490, "cap": "Times vs CWUR top100"}, {"src": "img/eda-university-ranking-analysis--01-top10-countries.webp", "w": 790, "h": 490, "cap": "Top10 countries"}, {"src": "img/eda-university-ranking-analysis--03-avg-score-by-country.webp", "w": 790, "h": 490, "cap": "Avg score by country"}, {"src": "img/eda-university-ranking-analysis--04-factor-correlation.webp", "w": 790, "h": 490, "cap": "Factor correlation"}, {"src": "img/eda-university-ranking-analysis--05-top10-research.webp", "w": 889, "h": 490, "cap": "Top10 research"}], "id": "eda-university-ranking-analysis", "url": "https://github.com/manishamali14/EDA_University_Ranking-_Analysis"}, {"repo": "Asteroid-Analysis", "title": "Asteroid Survey", "tools": ["Python"], "domain": "Science", "summary": "An exploration of around 958,000 asteroids: classes, near-Earth objects, hazardous objects and size.", "data": "About 958,000 asteroids (450 MB, hosted on Kaggle). Diameter is known for 136,209.", "findings": ["855,954 are Main Belt asteroids.", "Only 22,895 are NEOs (about 2.4%) and 2,067 are potentially hazardous.", "The largest is Ceres at 939.4 km.", "Diameter and absolute magnitude have a strong negative relationship."], "images": [{"src": "img/asteroid-analysis--diameter-vs-magnitude.webp", "w": 702, "h": 547, "cap": "Diameter vs magnitude"}, {"src": "img/asteroid-analysis--asteroids-by-class.webp", "w": 856, "h": 547, "cap": "Asteroids by class"}, {"src": "img/asteroid-analysis--diameter-by-class.webp", "w": 857, "h": 566, "cap": "Diameter by class"}, {"src": "img/asteroid-analysis--diameter-distribution.webp", "w": 790, "h": 489, "cap": "Diameter distribution"}, {"src": "img/asteroid-analysis--neo-classification.webp", "w": 590, "h": 490, "cap": "NEO classification"}, {"src": "img/asteroid-analysis--pha-classification.webp", "w": 590, "h": 490, "cap": "PHA classification"}], "id": "asteroid-analysis", "url": "https://github.com/manishamali14/Asteroid-Analysis"}, {"repo": "", "title": "Industry Project: Transport Cost Analysis", "tools": ["Excel"], "domain": "Logistics", "summary": "A Business Applied Project at Deakin University, done in a team of seven for a client in the transport industry.", "data": "Analysed business data in Excel, then prepared a report and a presentation. The work is covered by a confidentiality agreement, so the data, files and results are not shared here.", "findings": [], "images": [], "id": "industry-project", "url": ""}];
+const TOOLS = [["Power BI","--t-pbi"],["Tableau","--t-tab"],["Looker Studio","--t-look"],["Excel","--t-xl"],["SQL","--t-sql"],["Python","--t-py"]];
+const TC = Object.fromEntries(TOOLS);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip = t => `<span class="chip"><span class="dot" style="--c:var(${TC[t]})"></span>${esc(t)}</span>`;
+const GH = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 2h5v5M14 2L7 9M12 9v5H2V4h5"/></svg>';
+let filter = "All", query = "";
+
+/* Ledger */
+(function () {
+  const rows = TOOLS.map(([t, c]) => [t, c, P.filter(p => p.tools.includes(t)).length]);
+  const tb = $("#ledger");
+  tb.innerHTML = rows.map(([t, c, n], i) => `<tr><th>${i + 1}</th><td><button data-tool="${esc(t)}" aria-pressed="false"><span class="dot" style="--c:var(${c})"></span>${esc(t)}</button></td><td><button class="num" data-tool="${esc(t)}" tabindex="-1" aria-hidden="true">${n}</button></td></tr>`).join("")
+    + `<tr class="tot"><th>${rows.length + 1}</th><td><button data-tool="All" aria-pressed="false">All projects</button></td><td><button class="num" data-tool="All" tabindex="-1" aria-hidden="true">${P.length}</button></td></tr>`;
+  tb.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.tool); $("#projects").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+})();
+
+/* Dashboard viewer */
+const D = P.filter(p => p.dash && p.images.length);
+let dIdx = 0, pgIdx = 0;
+function renderDList() {
+  $("#dlist").innerHTML = D.map((p, i) => `<button role="tab" aria-selected="${i === dIdx}" data-i="${i}" style="--c:var(${TC[p.tools[0]]})"><span class="dot"></span><span class="t">${esc(p.title)}</span><span class="s">${esc(p.tools[0])} · ${p.images.length} ${p.images.length === 1 ? "page" : "pages"}</span></button>`).join("");
+}
+function renderStage() {
+  const p = D[dIdx], im = p.images[pgIdx];
+  $("#stage").innerHTML = `<div class="bar"><div><div class="label">${esc(p.domain)} · ${esc(im.cap)}</div><h3>${esc(p.title)}</h3></div>
+    <div class="meta">${p.tools.map(chip).join("")}<button class="btn" data-open="${p.id}">Project details</button></div></div>
+    <button class="shot" data-zoom aria-label="View ${esc(im.cap)} full size"><img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(p.title)} dashboard: ${esc(im.cap)}"><span class="zoom">Click to enlarge</span></button>
+    ${p.images.length > 1 ? `<div class="pages">${p.images.map((m, i) => `<button data-pg="${i}" aria-current="${i === pgIdx}" aria-label="Page ${i + 1}: ${esc(m.cap)}"><img src="${m.src}" alt="" loading="lazy"><span>${esc(m.cap)}</span></button>`).join("")}</div>` : ""}`;
+}
+$("#dlist").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; dIdx = +b.dataset.i; pgIdx = 0; renderDList(); renderStage(); });
+$("#dlist").addEventListener("keydown", e => {
+  if (!["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) return;
+  e.preventDefault(); dIdx = (dIdx + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + D.length) % D.length; pgIdx = 0;
+  renderDList(); renderStage(); $(`#dlist [data-i="${dIdx}"]`).focus();
+});
+$("#stage").addEventListener("click", e => {
+  const pg = e.target.closest("[data-pg]"); if (pg) { pgIdx = +pg.dataset.pg; renderStage(); $(`#stage [data-pg="${pgIdx}"]`)?.focus(); return; }
+  if (e.target.closest("[data-zoom]")) return openLB(D[dIdx], pgIdx);
+  const o = e.target.closest("[data-open]"); if (o) location.hash = "p-" + o.dataset.open;
+});
+
+/* Filters + grid */
+function renderFilters() {
+  const opts = [["All", null], ...TOOLS];
+  $("#filters").innerHTML = opts.map(([t, c]) => `<button data-tool="${esc(t)}" aria-pressed="${t === filter}">${c ? `<span class="dot" style="--c:var(${c})"></span>` : ""}${esc(t)} <em>${t === "All" ? P.length : P.filter(p => p.tools.includes(t)).length}</em></button>`).join("");
+  document.querySelectorAll("#ledger button[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tool === filter && filter !== "All")));
+}
+function setFilter(t) { filter = t; try { localStorage.setItem("mm-filter", t); } catch (e) {} renderFilters(); renderGrid(); }
+$("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.tool); });
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+
+function renderGrid() {
+  const list = P.filter(p => (filter === "All" || p.tools.includes(filter)) &&
+    (!query || [p.title, p.repo, p.domain, p.summary, p.data, ...p.tools, ...p.findings].join(" ").toLowerCase().includes(query)));
+  $("#count").textContent = `${list.length} of ${P.length} projects`;
+  $("#grid").innerHTML = list.length ? list.map(p => {
+    const im = p.images[0];
+    const thumb = im ? `<div class="thumb"><img src="${im.src}" alt="" loading="lazy" width="${im.w}" height="${im.h}"><span class="n">${p.images.length} ${p.dash ? "screens" : "charts"}</span></div>`
+      : `<div class="thumb sheet"><span>${esc(p.title)}</span></div>`;
+    return `<button class="card" data-open="${p.id}">${thumb}<div class="body"><div class="row">${p.tools.map(chip).join("")}</div><h3>${esc(p.title)}</h3><div class="dom">${esc(p.domain)} · ${p.url ? esc(p.repo) : "Industry project"}</div><p>${esc(p.summary)}</p></div></button>`;
+  }).join("") : `<div class="empty">No projects match “${esc(query)}”${filter !== "All" ? ` in ${esc(filter)}` : ""}. Try another word or pick All.</div>`;
+}
+$("#grid").addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) location.hash = "p-" + c.dataset.open; });
+
+/* Project dialog */
+const dlg = $("#proj");
+let cur = null;
+function openProject(id) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  cur = p;
+  $("#psheet").innerHTML = `<div class="phead"><div><div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${p.tools.map(chip).join("")}<span class="chip">${esc(p.domain)}</span></div><h2 id="ptitle">${esc(p.title)}</h2></div>
+    <button class="x" data-close aria-label="Close project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+    <div class="pbody"><div>
+      <p class="lead">${esc(p.summary)}</p>
+      <p class="data"><b>Data and method</b>${esc(p.data)}</p>
+      ${p.findings.length ? `<div class="label">Key findings</div><ul>${p.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      <div class="acts">${p.url ? `<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${GH}View repository</a>` : `<span class="chip">Confidential client project</span>`}${p.live ? `<a class="btn" href="${p.live}" target="_blank" rel="noopener">${EXT}Open live report</a>` : ""}${p.nb ? `<a class="btn" href="${p.nb}" target="_blank" rel="noopener">${EXT}Open notebook</a>` : ""}</div>
+    </div><div>
+      <div class="label" style="margin-bottom:10px">${p.images.length ? `${p.images.length} ${p.dash ? "dashboard screens" : "charts"}` : "Files"}</div>
+      ${p.images.length ? `<div class="gal">${p.images.map((m, i) => `<button data-lb="${i}" aria-label="View ${esc(m.cap)} full size"><img src="${m.src}" alt="" loading="lazy"><span>${esc(m.cap)}</span></button>`).join("")}</div>`
+        : `<div class="nogal">${p.url ? "This project is an Excel workbook with no screenshots in the repository. Open the repository to download it." : "Nothing is shown here because this client work is confidential."}</div>`}
+    </div></div>`;
+  if (!dlg.open) dlg.showModal();
+  $("#psheet").scrollTop = 0;
+}
+function clearHash() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; } }
+$("#psheet").addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) return dlg.close();
+  const b = e.target.closest("[data-lb]"); if (b) openLB(cur, +b.dataset.lb);
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { if (location.hash.startsWith("#p-")) clearHash(); });
+function route() { const h = location.hash.slice(1); if (h.startsWith("p-")) openProject(h.slice(2)); else if (dlg.open) dlg.close(); }
+addEventListener("hashchange", route);
+
+/* Lightbox */
+const lb = $("#lb"); let lbP = null, lbI = 0;
+function showLB() { const m = lbP.images[lbI]; $("#lbimg").src = m.src; $("#lbimg").alt = `${lbP.title}: ${m.cap}`; $("#lbcap").innerHTML = `<b>${lbI + 1} / ${lbP.images.length}</b>${esc(lbP.title)} · ${esc(m.cap)}`;
+  const multi = lbP.images.length > 1; $("#lbprev").hidden = !multi; $("#lbnext").hidden = !multi; }
+function openLB(p, i) { lbP = p; lbI = i; showLB(); if (!lb.open) lb.showModal(); $("#lbclose").focus(); }
+function step(d) { lbI = (lbI + d + lbP.images.length) % lbP.images.length; showLB(); }
+$("#lbprev").onclick = () => step(-1); $("#lbnext").onclick = () => step(1); $("#lbclose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target.classList.contains("lbimg") || e.target.classList.contains("lbin")) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+let tx = null; lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+
+/* Skills with evidence */
+const SKILLS = [
+  ["Power BI", "--t-pbi", "DAX measures, data modelling, Power Query cleaning, drillthrough pages and KPI dashboards.", ["e-commerce-sales-analysis-dashboard", "hr-attrition-powerbi", "googleplaystorepowerbi"]],
+  ["SQL", "--t-sql", "Joins, CTEs, window functions and aggregates, plus cleaning duplicates, nulls, prices and dates.", ["sql-retail-sales-analysis", "e-commerce-data-analysis-sql"]],
+  ["Python", "--t-py", "pandas and NumPy for cleaning, Matplotlib and Seaborn for charts, scikit-learn for a logistic regression model.", ["e-commerce-sales-analysis", "eda-hotel-booking", "eda-heart-disease-analysis", "eda-us-election-analysis", "eda-google-play-store", "eda-ipl-cricket-match-analysis"]],
+  ["Advanced Excel", "--t-xl", "Power Query, pivot tables and charts, XLOOKUP, FILTER, CORREL, VBA macros and KPI dashboards.", ["industry-project", "porterproject", "hranalysis", "cpi-analysis", "excelprojectallpractice"]],
+  ["Tableau", "--t-tab", "Calculated fields, groups and aliases, and linked dashboards with filter actions.", ["hr-analysis-tableau", "google-play-store-app-insights-tableau"]],
+  ["Looker Studio", "--t-look", "Data blends, calculated fields and multi-page reports with navigation.", ["googleplaystorelookerstudio1", "ibm-hr-attrition-analytics-dashboard-lookerstudio"]],
+  ["Business analysis", "--accent", "Trend and KPI analysis, requirement gathering, business reporting and clear recommendations for stakeholders.", ["industry-project", "e-commerce-sales-analysis-dashboard", "hr-attrition-powerbi", "porterproject", "eda-hotel-booking", "e-commerce-data-analysis-sql"]],
+];
+$("#skillgrid").innerHTML = SKILLS.map(([n, c, what, ids]) => `<div class="skill"><div class="h"><span class="dot" style="--c:var(${c});width:11px;height:11px"></span><h3>${esc(n)}</h3></div><p class="what">${esc(what)}</p><div class="ev">${ids.map(id => { const p = P.find(x => x.id === id); return p ? `<button data-open="${p.id}">${esc(p.title)}</button>` : ""; }).join("")}</div></div>`).join("");
+$("#skillgrid").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) location.hash = "p-" + b.dataset.open; });
+const CERTS = [
+  ["Data Analyst Job Bootcamp", "Grade A · Skill India and NSDC · October 2026", "bootcamp", "https://admin.skillindiadigital.gov.in/documentverificationbyQR?content=P0NhbmRpZGF0ZSBOYW1lID0gTUFOSVNIQSBCQUxCSElNIE1BTEkmJkNhbmRpZGF0ZSBJZCA9IENBTl8zOTM1ODA1OCYmVFAgSWQgPSBUUDI0NTQxNiYmVEMgTmFtZSA9IE9OTElORSBUUkFJTklORyBDRU5URVImJkJhdGNoSWQgPSAzNjcxNzA2JiZEb2N1bWVudCBJRCA9IExWQjcyRDdXS1JTODJISzImJlRDIEFkZHJlc3MgPSBVTklUIDAwNy0wMDgmJkdGJiZUT1dFUiBBJiZVTklURUNIIENZQkVSIFBBUksmJlNFQ1RPUiAzOSYmR1VSR0FPTi0xMjIwMDMuJiZEb2N1bWVudCA9IGNlcnRpZmljYXRlJiZJc3N1YW5jZSBEYXRlID0gMTAvMTAvMjAyNg==", 1287, 909],
+  ["Advanced Certification in Data Analytics with Generative AI", "Certificate of Excellence · July 2026", "genai", "34707c54548a7dc6", 1200, 927],
+  ["SQL for Data Analysis", "Certificate of Excellence · June 2026", "sql", "786a46f7da151d43", 1200, 927],
+  ["Programming in Python", "Certificate of Completion · June 2026", "python", "123a605105da55f5", 1200, 927],
+  ["Data Visualization with Power BI", "Certificate of Excellence · March 2026", "power-bi", "dc43c85ad1eaad8c", 1200, 927],
+  ["Introduction to Analytics & Excel", "Certificate of Excellence · February 2026", "excel", "293d255392147aa7", 1200, 927],
+  ["Microsoft Power BI: Beginner to Advance", "September 2026", "jl-power-bi-advance", "84", 1200, 855],
+  ["Zero to Hero in SQL", "September 2026", "jl-sql-zero-to-hero", "59", 1200, 855],
+  ["Data Analytics with NumPy, Pandas & Matplotlib", "September 2026", "jl-numpy-pandas", "50", 1200, 855],
+  ["Python Core Concepts", "September 2026", "jl-python-core", "32", 1200, 855],
+  ["Microsoft Excel Complete Mastery", "October 2026", "jl-excel-mastery", "89", 1200, 855],
+  ["Tableau: Beginner to Advance", "September 2026", "jl-tableau", "100", 1200, 855],
+  ["How to Build Dashboards Using Looker Studio", "September 2026", "jl-looker-studio", "97", 1200, 855],
+  ["Data Core Concepts", "August 2026", "jl-data-core", "68", 1200, 855],
+  ["Claude 101: Beginner to Advanced", "October 2026", "jl-claude-101", "170", 1200, 855],
+  ["Communication / Soft Skills", "October 2026", "jl-communication", "142", 1200, 855],
+  ["Product Management: Complete Roadmap", "October 2026", "jl-product-management", "92", 1200, 855],
+];
+const CERTSET = { title: "Certificates", images: CERTS.map(([t, , f, , w, h]) => ({ src: `img/cert--${f}.webp`, w, h, cap: t })) };
+const isJL = f => f.startsWith("jl-");
+const verifyUrl = (f, v) => v.startsWith("https://") ? v : isJL(f) ? `https://www.jobaajlearnings.com/certificateqr/certificate-1177767-${v}-0.jpeg` : `https://certificate.codingninjas.com/verify/${v}`;
+const certItem = ([t, s, f, v, w, h], i) => `<li><button data-cert="${i}" aria-label="View certificate: ${esc(t)}"><img src="img/cert--${f}.webp" width="${w}" height="${h}" alt="" loading="lazy"></button><div><b>${esc(t)}</b><small>${esc(s)}</small>${v ? `<a href="${verifyUrl(f, v)}" target="_blank" rel="noopener" aria-label="Verify certificate: ${esc(t)}">Verify</a>` : ""}</div></li>`;
+$("#certs").innerHTML = [["Coding Ninjas", false], ["Jobaaj Learnings", true]].map(([name, jl]) => `<div class="label certhead">${name} · ${CERTS.filter(c => isJL(c[2]) === jl).length}</div><ul class="certs">${CERTS.map((c, i) => isJL(c[2]) === jl ? certItem(c, i) : "").join("")}</ul>`).join("");
+$("#certs").addEventListener("click", e => { const b = e.target.closest("[data-cert]"); if (b) openLB(CERTSET, +b.dataset.cert); });
+
+/* Boot */
+try { const f = localStorage.getItem("mm-filter"); if (f && (f === "All" || TC[f])) filter = f; } catch (e) {}
+renderDList(); renderStage(); renderFilters(); renderGrid(); route();
+</script>
+
+</body></html>
