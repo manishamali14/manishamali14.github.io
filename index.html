@@ -266,7 +266,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <h1><span>Manisha</span> Mali</h1>
       <p class="role">Data Analyst · Power BI · SQL · Python · Excel · Tableau</p>
       <p>I love the moment a messy dataset starts telling a story. With a Master of Information Systems from Deakin University, a start in software development and years of customer-facing work, I turn raw data into dashboards and findings that people can act on. These 28 projects show how I clean data, ask business questions and build reports.</p>
-      <div class="glance"><span><b>28</b> projects</span><span><b>9</b> BI dashboards</span><span><b>181</b> charts</span><span><b>17</b> certifications</span></div>
+      <div class="glance"><span><b>28</b> projects</span><span><b>9</b> BI dashboards</span><span><b>181</b> charts</span><span><b>18</b> certifications</span></div>
       <div class="links">
         <a class="btn primary" href="#dashboards">See my dashboards</a>
         <a class="btn" href="#contact">Contact me</a>
@@ -531,12 +531,14 @@ const CERTS = [
   ["Claude 101: Beginner to Advanced", "October 2026", "jl-claude-101", "170", 1200, 855],
   ["Communication / Soft Skills", "October 2026", "jl-communication", "142", 1200, 855],
   ["Product Management: Complete Roadmap", "October 2026", "jl-product-management", "92", 1200, 855],
+  ["The Complete Claude Code & Claude Cowork Masterclass", "25 hours · November 2026", "ud-claude-code", "https://www.udemy.com/certificate/UC-320bc5bf-9687-4e80-81bb-2c94d4f3c60f/", 1200, 882],
 ];
 const CERTSET = { title: "Certificates", images: CERTS.map(([t, , f, , w, h]) => ({ src: `img/cert--${f}.webp`, w, h, cap: t })) };
 const isJL = f => f.startsWith("jl-");
+const certBy = f => isJL(f) ? "Jobaaj Learnings" : f.startsWith("ud-") ? "Udemy" : "Coding Ninjas";
 const verifyUrl = (f, v) => v.startsWith("https://") ? v : isJL(f) ? `https://www.jobaajlearnings.com/certificateqr/certificate-1177767-${v}-0.jpeg` : `https://certificate.codingninjas.com/verify/${v}`;
 const certItem = ([t, s, f, v, w, h], i) => `<li><button data-cert="${i}" aria-label="View certificate: ${esc(t)}"><img src="img/cert--${f}.webp" width="${w}" height="${h}" alt="" loading="lazy"></button><div><b>${esc(t)}</b><small>${esc(s)}</small>${v ? `<a href="${verifyUrl(f, v)}" target="_blank" rel="noopener" aria-label="Verify certificate: ${esc(t)}">Verify</a>` : ""}</div></li>`;
-$("#certs").innerHTML = [["Coding Ninjas", false], ["Jobaaj Learnings", true]].map(([name, jl]) => `<div class="label certhead">${name} · ${CERTS.filter(c => isJL(c[2]) === jl).length}</div><ul class="certs">${CERTS.map((c, i) => isJL(c[2]) === jl ? certItem(c, i) : "").join("")}</ul>`).join("");
+$("#certs").innerHTML = ["Coding Ninjas", "Jobaaj Learnings", "Udemy"].map(name => `<div class="label certhead">${name} · ${CERTS.filter(c => certBy(c[2]) === name).length}</div><ul class="certs">${CERTS.map((c, i) => certBy(c[2]) === name ? certItem(c, i) : "").join("")}</ul>`).join("");
 $("#certs").addEventListener("click", e => { const b = e.target.closest("[data-cert]"); if (b) openLB(CERTSET, +b.dataset.cert); });
 
 /* Boot */
